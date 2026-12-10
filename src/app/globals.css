@@ -5,16 +5,23 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: clip;
+  font-family: var(--font-theme-body, Arial, Helvetica, sans-serif);
+}
+
+body[data-scroll-locked] {
+  overflow: visible !important;
+  margin-right: 0px !important;
+  pointer-events: auto !important;
 }
 
 @layer base {
-  :root {
+  /* Default / Modern Theme */
+  :root,
+  [data-portfolio-theme="modern"] {
     --background: 0 0% 94%; /* Light gray #F0F0F0 */
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -48,8 +55,15 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-theme-body: 'Inter', Arial, Helvetica, sans-serif;
+    --font-theme-headline: 'Space Grotesk', sans-serif;
+    --font-theme-code: monospace;
   }
-  .dark {
+
+  .dark,
+  [data-portfolio-theme="modern"].dark,
+  .dark [data-portfolio-theme="modern"] {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
     --card: 240 10% 3.9%;
@@ -83,6 +97,258 @@ body {
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  /* ── Brutalism Theme ── */
+  html[data-portfolio-theme="brutalism"],
+  [data-portfolio-theme="brutalism"] {
+    --background: 50 100% 97%; /* Warm off-white #FFFDF0 */
+    --foreground: 0 0% 10%; /* Near-black #1A1A1A */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%; /* Black */
+    --primary-foreground: 50 100% 97%;
+    --secondary: 50 20% 93%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 50 20% 93%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 54 100% 50%; /* Electric yellow #FFE600 */
+    --accent-foreground: 0 0% 10%;
+    --destructive: 345 100% 60%; /* Hot pink #FF2D6B */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 10%; /* Black borders */
+    --input: 0 0% 10%;
+    --ring: 0 0% 10%;
+    --radius: 0px;
+
+    /* Brutalist accent palette */
+    --brutal-yellow: 54 100% 50%;
+    --brutal-pink: 345 100% 60%;
+    --brutal-green: 148 100% 50%;
+    --brutal-blue: 210 100% 56%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 0% 10%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 54 100% 50%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 0 0% 10%;
+
+    --font-theme-body: 'Inter', Arial, Helvetica, sans-serif;
+    --font-theme-headline: 'Space Mono', monospace;
+    --font-theme-code: 'Space Mono', monospace;
+  }
+
+  html[data-portfolio-theme="brutalism"].dark,
+  .dark[data-portfolio-theme="brutalism"],
+  .dark [data-portfolio-theme="brutalism"],
+  [data-portfolio-theme="brutalism"].dark {
+    --background: 0 0% 5%; /* Near-black #0D0D0D */
+    --foreground: 50 20% 96%; /* Off-white #F5F5F0 */
+    --card: 0 0% 10%; /* Dark gray #1A1A1A */
+    --card-foreground: 50 20% 96%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 50 20% 96%;
+    --primary: 50 20% 96%; /* White */
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 50 20% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 54 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 345 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 50 20% 96%;
+    --input: 50 20% 96%;
+    --ring: 50 20% 96%;
+
+    --brutal-yellow: 54 100% 50%;
+    --brutal-pink: 345 100% 60%;
+    --brutal-green: 148 100% 50%;
+    --brutal-blue: 210 100% 56%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 50 20% 96%;
+    --sidebar-primary: 50 20% 96%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 54 100% 50%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 50 20% 96%;
+    --sidebar-ring: 50 20% 96%;
+  }
+
+  /* ── Retro 90s Theme ── */
+  html[data-portfolio-theme="retro"],
+  html[data-portfolio-theme="retro"].dark,
+  [data-portfolio-theme="retro"],
+  [data-portfolio-theme="retro"].dark,
+  .dark[data-portfolio-theme="retro"],
+  .dark [data-portfolio-theme="retro"] {
+    --background: 240 76% 4%; /* #040411 bg-void */
+    --foreground: 240 100% 94%; /* #e0e0ff star-white */
+    --card: 240 64% 11%; /* #0a0a2e bg-panel */
+    --card-foreground: 240 100% 94%;
+    --popover: 240 64% 11%;
+    --popover-foreground: 240 100% 94%;
+    --primary: 180 100% 50%; /* #00FFFF neon-cyan */
+    --primary-foreground: 240 76% 4%;
+    --secondary: 300 100% 50%; /* #FF00FF neon-magenta */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 64% 11%;
+    --muted-foreground: 240 26% 65%; /* #9090BB dim-text */
+    --accent: 120 100% 50%; /* #00FF41 neon-lime */
+    --accent-foreground: 0 0% 0%;
+    --destructive: 300 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 45% 46%; /* #4040AA border-bevel */
+    --input: 240 64% 11%;
+    --ring: 180 100% 50%;
+    --radius: 0px;
+
+    --chart-1: 180 100% 50%;
+    --chart-2: 300 100% 50%;
+    --chart-3: 120 100% 50%;
+    --chart-4: 54 100% 50%;
+    --chart-5: 0 100% 50%;
+
+    --sidebar-background: 240 76% 4%;
+    --sidebar-foreground: 240 100% 94%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 240 76% 4%;
+    --sidebar-accent: 240 64% 11%;
+    --sidebar-accent-foreground: 240 100% 94%;
+    --sidebar-border: 240 45% 46%;
+    --sidebar-ring: 180 100% 50%;
+
+    --font-theme-body: 'Share Tech Mono', monospace;
+    --font-theme-headline: 'VT323', monospace;
+    --font-theme-code: 'Share Tech Mono', monospace;
+  }
+
+  /* ── Soviet Constructivist Theme ── */
+  html[data-portfolio-theme="soviet"],
+  [data-portfolio-theme="soviet"] {
+    --background: 40 45% 91%; /* Aged propaganda parchment #F4EBD9 */
+    --foreground: 20 15% 10%; /* Deep charcoal black #1A1715 */
+    --card: 40 45% 96%; /* Lighter cream card */
+    --card-foreground: 20 15% 10%;
+    --popover: 40 45% 96%;
+    --popover-foreground: 20 15% 10%;
+    --primary: 0 80% 40%; /* Deep Soviet Red #B81414 */
+    --primary-foreground: 45 100% 58%; /* Soviet Gold #FFC82C */
+    --secondary: 40 30% 84%;
+    --secondary-foreground: 20 15% 10%;
+    --muted: 40 25% 82%;
+    --muted-foreground: 20 15% 35%;
+    --accent: 45 100% 58%; /* Soviet Gold #FFC82C */
+    --accent-foreground: 0 80% 30%;
+    --destructive: 0 90% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 75% 35%; /* Red border */
+    --input: 40 30% 85%;
+    --ring: 0 80% 40%;
+    --radius: 0px;
+
+    --font-theme-body: 'Inter', sans-serif;
+    --font-theme-headline: 'Russo One', sans-serif;
+    --font-theme-code: 'Space Mono', monospace;
+  }
+
+  html[data-portfolio-theme="soviet"].dark,
+  .dark[data-portfolio-theme="soviet"],
+  .dark [data-portfolio-theme="soviet"],
+  [data-portfolio-theme="soviet"].dark {
+    --background: 20 10% 8%; /* Industrial dark iron #161413 */
+    --foreground: 40 30% 92%; /* Warm off-white #F0ECE4 */
+    --card: 20 10% 13%; /* Iron plate card #262321 */
+    --card-foreground: 40 30% 92%;
+    --popover: 20 10% 13%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 0 80% 42%; /* Soviet Red #C01515 */
+    --primary-foreground: 45 100% 58%; /* Soviet Gold #FFC82C */
+    --secondary: 20 10% 18%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 20 10% 20%;
+    --muted-foreground: 40 15% 65%;
+    --accent: 45 100% 58%; /* Soviet Gold #FFC82C */
+    --accent-foreground: 0 80% 20%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 70% 35%;
+    --input: 20 10% 20%;
+    --ring: 45 100% 58%;
+    --radius: 0px;
+  }
+
+  /* ── Halloween Spooky Theme ── */
+  html[data-portfolio-theme="halloween"],
+  html[data-portfolio-theme="halloween"].dark,
+  [data-portfolio-theme="halloween"],
+  [data-portfolio-theme="halloween"].dark,
+  .dark[data-portfolio-theme="halloween"],
+  .dark [data-portfolio-theme="halloween"] {
+    --background: 275 45% 7%; /* Spooky night purple-black #0E0915 */
+    --foreground: 35 100% 95%; /* Pale bone ivory #FFF8ED */
+    --card: 275 40% 11%; /* Haunted chamber purple #181124 */
+    --card-foreground: 35 100% 95%;
+    --popover: 275 40% 11%;
+    --popover-foreground: 35 100% 95%;
+    --primary: 25 100% 50%; /* Jack-o'-lantern Pumpkin Orange #FF6B00 */
+    --primary-foreground: 275 45% 7%;
+    --secondary: 280 80% 45%; /* Witch Purple #8A2BE2 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 275 30% 16%;
+    --muted-foreground: 275 20% 70%;
+    --accent: 105 100% 54%; /* Slime Toxic Green #39FF14 */
+    --accent-foreground: 275 45% 7%;
+    --destructive: 0 90% 45%; /* Blood Crimson #D80000 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 25 100% 48%; /* Orange border */
+    --input: 275 35% 15%;
+    --ring: 25 100% 50%;
+    --radius: 0.25rem;
+
+    --font-theme-body: 'Inter', sans-serif;
+    --font-theme-headline: 'Creepster', cursive, sans-serif;
+    --font-theme-code: 'Space Mono', monospace;
+  }
+
+  /* ── Christmas Holiday Theme ── */
+  html[data-portfolio-theme="christmas"],
+  html[data-portfolio-theme="christmas"].dark,
+  [data-portfolio-theme="christmas"],
+  [data-portfolio-theme="christmas"].dark,
+  .dark[data-portfolio-theme="christmas"],
+  .dark [data-portfolio-theme="christmas"] {
+    --background: 145 60% 6%; /* Deep Pine Forest Night #061A0E */
+    --foreground: 0 0% 98%; /* Snow White #F8F9FA */
+    --card: 145 45% 10%; /* Evergreen Card #0E2818 */
+    --card-foreground: 0 0% 98%;
+    --popover: 145 45% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 358 75% 48%; /* Holly Santa Red #D42426 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 145 60% 25%; /* Forest Pine Green #195F35 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 145 30% 16%;
+    --muted-foreground: 145 20% 75%;
+    --accent: 42 95% 55%; /* Jingle Bell Gold #F8B229 */
+    --accent-foreground: 145 60% 10%;
+    --destructive: 358 85% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 358 70% 45%; /* Holly Red border */
+    --input: 145 35% 14%;
+    --ring: 42 95% 55%;
+    --radius: 0.5rem;
+
+    --font-theme-body: 'Inter', sans-serif;
+    --font-theme-headline: 'Mountains of Christmas', cursive, sans-serif;
+    --font-theme-code: 'Space Mono', monospace;
+  }
 }
 
 @layer base {
@@ -91,5 +357,303 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ── Brutalist Utility Classes ── */
+@layer utilities {
+  .brutal-border {
+    @apply border-2 border-foreground;
+  }
+  .brutal-border-3 {
+    @apply border-[3px] border-foreground;
+  }
+  .brutal-border-4 {
+    border-width: 4px;
+    @apply border-foreground;
+  }
+  .brutal-shadow-sm {
+    box-shadow: 3px 3px 0px 0px hsl(var(--foreground));
+  }
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
+  }
+  .brutal-shadow-md {
+    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
+  }
+  .brutal-shadow-lg {
+    box-shadow: 8px 8px 0px 0px hsl(var(--foreground));
+  }
+  .brutal-hover {
+    @apply transition-all duration-100;
+  }
+  .brutal-hover:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px hsl(var(--foreground));
+  }
+  .brutal-hover:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+  .brutal-press {
+    @apply transition-all duration-75;
+  }
+  .brutal-press:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+}
+
+/* ── Retro 90s Utility Classes ── */
+@layer utilities {
+  .retro-glow {
+    text-shadow: 0 0 5px var(--tw-colors-neon-cyan), 0 0 10px var(--tw-colors-neon-cyan);
+  }
+
+  .retro-panel {
+    @apply bg-bg-panel border-2 border-border-bevel relative;
+    box-shadow: inset -2px -2px 0px 0px rgba(0,0,0,0.5), inset 2px 2px 0px 0px rgba(255,255,255,0.2);
+  }
+
+  .retro-bevel-btn {
+    @apply bg-[#c0c0c0] text-black border-2 border-[#fff] active:border-[#808080] active:border-r-[#fff] active:border-b-[#fff] active:pt-[2px] active:pl-[2px] relative transition-none font-bold uppercase;
+    border-right-color: #808080;
+    border-bottom-color: #808080;
+  }
+
+  .retro-bevel-btn:active {
+    border-top-color: #808080;
+    border-left-color: #808080;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+  }
+
+  .retro-divider {
+    @apply h-1 w-full border-none my-8;
+    background: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #8B00FF);
+  }
+
+  .retro-scanlines::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 50;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+}
+
+/* ── Soviet Constructivist Utility Classes ── */
+@layer utilities {
+  .soviet-star {
+    text-shadow: 0 0 10px rgba(255, 200, 44, 0.6);
+  }
+  .soviet-border {
+    border: 3px solid #B81414;
+  }
+  .soviet-border-gold {
+    border: 3px solid #FFC82C;
+  }
+  .soviet-banner {
+    background: linear-gradient(135deg, #B81414 0%, #7A0000 100%);
+    color: #FFC82C;
+  }
+  .soviet-panel {
+    border: 3px solid #B81414;
+    box-shadow: 5px 5px 0px 0px #7A0000;
+  }
+  .soviet-btn {
+    background: #B81414;
+    color: #FFC82C;
+    border: 2px solid #FFC82C;
+    box-shadow: 3px 3px 0px 0px #4A0000;
+    text-transform: uppercase;
+    font-family: 'Russo One', sans-serif;
+    letter-spacing: 0.05em;
+    transition: all 0.1s ease;
+  }
+  .soviet-btn:hover {
+    background: #FFC82C;
+    color: #7A0000;
+    border-color: #B81414;
+  }
+  .soviet-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .soviet-stamp {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    text-transform: uppercase;
+    font-family: 'Russo One', sans-serif;
+    letter-spacing: 0.1em;
+    border: 2px dashed #B81414;
+    color: #B81414;
+    transform: rotate(-1deg);
+  }
+
+  /* ── Halloween Spooky & Ancient Stone Crypt Utilities ── */
+  .halloween-glow {
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.8), 0 0 20px rgba(138, 43, 226, 0.6);
+  }
+  .halloween-slime-glow {
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8), 0 0 20px rgba(57, 255, 20, 0.4);
+  }
+
+  /* Procedural Stone Crypt Noise & Strata Background */
+  .stone-bg-noise {
+    background-color: #12100E;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.07) 0%, transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(20, 18, 15, 0.95) 0%, rgba(14, 12, 10, 0.98) 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.09'/%3E%3C/svg%3E");
+  }
+
+  /* Stone Slab / Masonry Block Texture */
+  .stone-slab-texture {
+    background-color: #1C1916;
+    background-image: 
+      linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 35%, rgba(0, 0, 0, 0.5) 100%),
+      radial-gradient(ellipse at 50% 0%, rgba(68, 64, 60, 0.35) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
+  }
+
+  /* Gravestone Slab with Physical Chiseled Stone Bevels & Granite Texture */
+  .tombstone-slab {
+    position: relative;
+    border-radius: 2rem 2rem 0.75rem 0.75rem;
+    background-color: #1D1A17;
+    background-image: 
+      linear-gradient(180deg, #28231E 0%, #1A1714 35%, #110F0D 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.13'/%3E%3C/svg%3E");
+    border: 2px solid #484139;
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 255, 255, 0.12),
+      inset -1px -1px 0px rgba(0, 0, 0, 0.85),
+      0 10px 25px rgba(0, 0, 0, 0.75);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tombstone-slab:hover {
+    border-color: #FF6B00;
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 107, 0, 0.35),
+      0 0 25px rgba(255, 107, 0, 0.35),
+      0 14px 35px rgba(0, 0, 0, 0.85);
+    transform: translateY(-4px);
+  }
+
+  .stone-engraved-text {
+    text-shadow: 
+      1px 1px 0px rgba(0, 0, 0, 0.95),
+      -1px -1px 0px rgba(255, 255, 255, 0.12),
+      0 2px 6px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Physical Chiseled Stone Block Button */
+  .stone-btn {
+    background-color: #26211C;
+    background-image: 
+      linear-gradient(180deg, #352F28 0%, #1D1A17 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+    border: 2px solid #4E463E;
+    color: #E7DFD5;
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 255, 255, 0.16),
+      inset -1px -1px 0px rgba(0, 0, 0, 0.85),
+      0 4px 8px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+  }
+  .stone-btn:hover {
+    border-color: #FF6B00;
+    color: #FFB366;
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 107, 0, 0.3),
+      0 0 18px rgba(255, 107, 0, 0.35),
+      0 6px 12px rgba(0, 0, 0, 0.8);
+    transform: translateY(-2px);
+  }
+  .stone-btn:active {
+    transform: translateY(1px);
+    box-shadow: 
+      inset 2px 2px 4px rgba(0, 0, 0, 0.9),
+      0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Primary Orange Ember Stone Button */
+  .stone-btn-ember {
+    background-color: #B45309;
+    background-image: 
+      linear-gradient(180deg, #EA580C 0%, #9A3412 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+    border: 2px solid #FF6B00;
+    color: #0F0D0B;
+    font-weight: 700;
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 255, 255, 0.35),
+      inset -1px -1px 0px rgba(0, 0, 0, 0.7),
+      0 0 18px rgba(255, 107, 0, 0.45),
+      0 4px 10px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+  }
+  .stone-btn-ember:hover {
+    background-image: linear-gradient(180deg, #FF6B00 0%, #C2410C 100%);
+    box-shadow: 
+      inset 1px 1px 0px rgba(255, 255, 255, 0.45),
+      0 0 25px rgba(255, 107, 0, 0.65),
+      0 6px 14px rgba(0, 0, 0, 0.85);
+    transform: translateY(-2px);
+  }
+
+  .spooky-card {
+    border: 2px solid #FF6B00;
+    box-shadow: 4px 4px 0px 0px #8A2BE2;
+  }
+  .spiderweb-divider {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #8A2BE2, #FF6B00, #39FF14, #FF6B00, #8A2BE2);
+  }
+
+  /* ── Christmas Holiday Utilities ── */
+  .christmas-glow {
+    text-shadow: 0 0 8px rgba(248, 178, 41, 0.8), 0 0 18px rgba(212, 36, 38, 0.5);
+  }
+  .festive-glass-card {
+    background: rgba(7, 30, 18, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 4px 20px rgba(22, 91, 51, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+  }
+  .festive-glass-card:hover {
+    border-color: rgba(248, 178, 41, 0.6);
+    box-shadow: 0 8px 30px rgba(212, 36, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+  }
+  .festive-card {
+    border: 2px solid #D42426;
+    box-shadow: 4px 4px 0px 0px #165B33;
+  }
+  .candy-cane-divider {
+    height: 8px;
+    width: 100%;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #D42426,
+      #D42426 12px,
+      #FFFFFF 12px,
+      #FFFFFF 24px,
+      #165B33 24px,
+      #165B33 36px,
+      #FFFFFF 36px,
+      #FFFFFF 48px
+    );
   }
 }

@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
+import { PortfolioThemeProvider } from '@/context/portfolio-theme-context';
 import { PROFILE_DATA } from '@/lib/data';
+import { getPreHydrationThemeScript } from '@/lib/seasonal-theme';
 
 export const metadata: Metadata = {
   title: {
@@ -29,8 +31,17 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
+  manifest: '/site.webmanifest',
   openGraph: {
     type: 'profile',
     firstName: 'Chit',
@@ -80,8 +91,8 @@ export default function RootLayout({
     name: PROFILE_DATA.name,
     jobTitle: PROFILE_DATA.title,
     description: PROFILE_DATA.introduction,
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io',
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io'}/images/profile.png`,
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio',
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio'}/images/profile.png`,
     sameAs: [
       PROFILE_DATA.socialLinks.linkedin,
       PROFILE_DATA.socialLinks.github,
@@ -107,15 +118,21 @@ export default function RootLayout({
   return (
     <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;700&family=Mountains+of+Christmas:wght@400;700&family=Russo+One&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=VT323&display=swap"
           rel="stylesheet"
         />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
-          rel="stylesheet"
+        <script
+          dangerouslySetInnerHTML={{
+            __html: getPreHydrationThemeScript(),
+          }}
         />
         <script
           type="application/ld+json"
@@ -128,11 +145,12 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          {children}
-          <Toaster />
+          <PortfolioThemeProvider>
+            {children}
+            <Toaster />
+          </PortfolioThemeProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
-
