@@ -7,17 +7,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/themes/brutalism/ui/
 
 export default function Projects() {
   return (
-    <section id="projects" className="w-full bg-card py-12 md:py-24 lg:py-32">
+    <section id="projects" className="w-full bg-card py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-4">
-            <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-6xl text-foreground">
-              [04] Projects
-            </h2>
-            <p className="max-w-[900px] text-foreground font-medium md:text-xl">
-              A collection of professional applications and open-source hobby projects I&apos;ve built.
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-5xl text-foreground">
+            [04] Projects
+          </h2>
         </div>
 
         <Tabs defaultValue="all" className="mt-8 flex flex-col items-center">

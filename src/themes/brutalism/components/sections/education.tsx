@@ -3,20 +3,15 @@ import { EDUCATION_DATA } from '@/lib/data';
 
 export default function Education() {
   return (
-    <section id="education" className="w-full py-12 md:py-24 lg:py-32">
+    <section id="education" className="w-full py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-4">
-            <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-6xl text-foreground">
-              [06] Education
-            </h2>
-            <p className="max-w-[900px] text-foreground font-medium md:text-xl">
-              My academic journey and qualifications.
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-5xl text-foreground">
+            [06] Education
+          </h2>
         </div>
         <div className="relative mx-auto mt-12 max-w-4xl border-l-4 border-foreground pl-8">
-          {EDUCATION_DATA.map((edu, index) => (
+          {EDUCATION_DATA.map((edu) => (
             <div
               key={edu.id}
               className="relative mb-12 flex w-full flex-col items-start"
@@ -30,7 +25,7 @@ export default function Education() {
                     {edu.institution}
                   </h3>
                   <p className="font-mono font-bold text-accent-blue uppercase">{edu.degree}</p>
-                  <div className="mt-2 inline-block bg-foreground text-background font-mono text-sm px-2 py-1">
+                  <div className="mt-2 inline-block bg-foreground text-background font-mono text-sm px-2 py-1 tabular-nums">
                     {edu.years}
                   </div>
                 </div>

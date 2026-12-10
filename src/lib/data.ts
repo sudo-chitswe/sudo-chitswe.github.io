@@ -1,20 +1,31 @@
-import type { ThemeId, ProfileData } from '@/types/portfolio';
+import type { ThemeId, ProfileData, NavItem } from '@/types/portfolio';
+
+export const NAV_ITEMS: NavItem[] = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experiences', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#certificates', label: 'Certificates' },
+  { href: '#education', label: 'Education' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export const PROFILE_DATA: ProfileData = {
   name: 'Chit Swe',
   title: 'Full Stack Developer',
   introduction:
-    'A passionate and responsible backend-focus Full Stack Developer with a strong aptitude for creative thinking and teamwork. Eager to learn new technologies and build innovative solutions.',
+    'Backend-focused Full Stack Developer building resilient APIs, web applications, and cross-platform software with C#, .NET Core, Flutter, and React.js.',
   roleBadge: 'Full Stack Specialist',
   dossierNumber: 'DEV-2026',
   avatarUrl: '/images/profile.png',
+  resumeUrl: '/file/sudochitswe.pdf',
   contact: {
     email: 'chitswe.dev@gmail.com',
   },
   socialLinks: {
     linkedin: 'https://www.linkedin.com/in/sudochitswe',
-    github: 'https://github.com/sudochitswe-v2',
-    mastodon: "https://burma.social/@sudo_chitswe",
+    github: 'https://github.com/sudo-chitswe',
+    mastodon: 'https://burma.social/@sudo_chitswe',
   },
 };
 
@@ -46,7 +57,7 @@ export const THEME_PROFILES: Record<ThemeId, Partial<ProfileData>> = {
     title: 'Chief Engineer of Digital Infrastructure',
     introduction:
       'Honored specialist in distributed backend architecture and cloud systems for the collective. Laboring tirelessly to construct unbreakable, high-throughput computational machinery.',
-    roleBadge: '★ ORDER OF CODE EXCELLENCE ★',
+    roleBadge: 'ORDER OF CODE EXCELLENCE',
     dossierNumber: 'CCCP-DEV-2026',
     avatarUrl: '/images/soviet/profile.png',
   },
@@ -61,7 +72,7 @@ export const THEME_PROFILES: Record<ThemeId, Partial<ProfileData>> = {
     name: 'Chit Swe',
     title: 'Full Stack Architect & Engineer',
     introduction:
-      'Architecting resilient distributed software systems, high-performance web platforms, and reliable digital experiences worldwide.',
+      'Architecting resilient distributed software systems, high-performance web platforms, and reliable digital experiences.',
     avatarUrl: '/images/christmas/profile.png',
   },
 };
@@ -83,12 +94,7 @@ export function getProfileData(theme: ThemeId = 'modern'): ProfileData {
 }
 
 export const SKILLS_BY_LEVEL = {
-  Expert: [
-    'C#',
-    '.NET Core',
-    'RDBMS',
-    'Git',
-  ],
+  Expert: ['C#', '.NET Core', 'RDBMS', 'Git'],
   Intermediate: [
     'HTML',
     'CSS',
@@ -119,8 +125,9 @@ export const EXPERIENCE_DATA = [
     company: 'Apex Integra Co.,Ltd.',
     role: 'Full Stack Developer',
     years: '2022 - 2025',
-    description: 'Architected and delivered web applications, mobile apps, and enterprise APIs using .NET Core, React.js, Flutter, and MSSQL. Collaborated with cross-functional teams and modernized legacy systems into cloud-ready solutions.',
-  }
+    description:
+      'Architected and delivered web applications, mobile apps, and enterprise APIs using .NET Core, React.js, Flutter, and MSSQL. Collaborated with cross-functional teams and modernized legacy systems into cloud-ready solutions.',
+  },
 ];
 
 export const CERTIFICATES_DATA = [
@@ -129,7 +136,8 @@ export const CERTIFICATES_DATA = [
     title: 'Level 4 Diploma in Computing',
     issuer: 'NCC Education (UK)',
     year: '2024',
-    description: 'Foundational diploma covering Computer Systems, Object-Oriented Programming, and Web Design.',
+    description:
+      'Foundational diploma covering Computer Systems, Object-Oriented Programming, and Web Design.',
     skills: ['C#', 'Web Development', 'Computer Systems'],
     credentialUrl: '',
   },
@@ -139,15 +147,16 @@ export const CERTIFICATES_DATA = [
     issuer: 'KBZ Pay',
     year: '2024',
     description: 'Mini App Developer Training Certificate.',
-    skills: ['KBZ Pay API', 'JavaScript', 'Integrating with Super App'],
-    credentialUrl: 'https://drive.google.com/file/d/1mLy6w4TRgTVAbbE9Shdjm0THrhvvonI0/view?usp=sharing', // Add verification proof URL here
+    skills: ['KBZ Pay API', 'JavaScript', 'Super App Integration'],
+    credentialUrl: 'https://drive.google.com/file/d/1mLy6w4TRgTVAbbE9Shdjm0THrhvvonI0/view?usp=sharing',
   },
   {
     id: 'cert-3',
     title: 'Level 5 Diploma in Computing',
     issuer: 'NCC Education (UK)',
     year: '2025',
-    description: 'Advanced diploma covering Software Engineering, Database Development, Cyber Security, and Agile Methodologies.',
+    description:
+      'Advanced diploma covering Software Engineering, Database Development, Cyber Security, and Agile Methodologies.',
     skills: ['Software Engineering', 'Database Systems', 'Agile'],
     credentialUrl: '',
   },
@@ -156,7 +165,8 @@ export const CERTIFICATES_DATA = [
     title: 'Basics of Leadership Styles & Theories',
     issuer: 'UniAthena',
     year: '2025',
-    description: 'Covers basic leadership styles, theories, and principles including Situational Leadership.',
+    description:
+      'Covers basic leadership styles, theories, and principles including Situational Leadership.',
     skills: ['Leadership', 'Teamwork', 'Communication'],
     credentialUrl: 'https://uniathena.com/verify/certificate?certID=5902-4649-0060',
   },
@@ -165,52 +175,53 @@ export const CERTIFICATES_DATA = [
     title: 'Data Analytics Essential',
     issuer: 'Cisco Networking Academy',
     year: '2026',
-    description: 'Data Analyst Career Path is a comprehensive program that covers data cleaning, transformation, exploration, visualization, and storytelling. It also includes hands-on projects and case studies to help learners develop practical data analysis skills.',
+    description:
+      'Covers data cleaning, transformation, exploration, visualization, and storytelling through hands-on projects.',
     skills: ['Data Cleaning', 'Data Transformation', 'Data Visualization', 'Data Storytelling', 'Data Analysis'],
-    credentialUrl: 'www.credly.com/badges/c79d253e-d6f9-449e-baaf-c872558d3132',
+    credentialUrl: 'https://www.credly.com/badges/c79d253e-d6f9-449e-baaf-c872558d3132',
   },
 ];
 
 export const COMPANY_PROJECTS_DATA = [
   {
-    id: 'golf-network',
-    title: 'Golf Network Myanmar',
+    id: 'bcms2',
+    title: 'BCMS 2',
     description:
-      'A comprehensive social and utility platform for golfers in Myanmar, featuring course information, event management, and community features.',
-    technologies: ['.NET Core', 'React.js', 'Flutter', 'Dart', 'Firebase', 'MSSQL'],
-    imageUrlId: 'project1',
-    startDate: 'Feb 2022',
-    endDate: ' Jan 2023',
-  },
-  {
-    id: 'eload-manager',
-    title: 'E-Load Manager',
-    description:
-      'A robust system for managing and tracking electronic mobile top-ups, designed for distributors and retailers.',
-    technologies: ['.NET Core', 'React.js', 'Flutter', 'Dart', 'Firebase', 'MSSQL'],
-    imageUrlId: 'project2',
-    startDate: 'Jan 2023',
-    endDate: 'Jun 2023',
+      'Outsourced project at GUI Solutions Pte Ltd (Singapore) modernizing the Buffet Catering Management System from a monolith into cloud-native microservices on Azure.',
+    technologies: ['C#', '.NET Core', 'WinForm', 'MSSQL', 'Azure', 'Docker', 'Blazor'],
+    imageUrlId: 'project4',
+    startDate: 'Jun 2023',
+    endDate: 'Apr 2025',
   },
   {
     id: 'c4e-rewards',
     title: 'C4E Rewards',
     description:
-      'A mobile application for a customer loyalty and rewards program, enhancing customer engagement and retention.',
+      'Mobile application for a customer loyalty and rewards program supporting customer engagement and retention.',
     technologies: ['Flutter', 'Dart', 'Odoo'],
     imageUrlId: 'project3',
     startDate: 'Mar 2023',
     endDate: 'Feb 2024',
   },
   {
-    id: 'bcms2',
-    title: 'BCMS 2',
+    id: 'eload-manager',
+    title: 'E-Load Manager',
     description:
-      'An outsourced project at GUI Solutions Pte Ltd (Singapore) that aims to modernize the Buffet Catering Management System from monolithic application into a cloud-native micro-services application over the azure.',
-    technologies: ['C#', '.NET Core', 'WinForm', 'MSSQL', 'Azure', 'Docker', 'Blazor'],
-    imageUrlId: 'project4',
-    startDate: 'Jun 2023',
-    endDate: 'April 2025',
+      'System for managing and tracking electronic mobile top-ups for distributors and retailers.',
+    technologies: ['.NET Core', 'React.js', 'Flutter', 'Dart', 'Firebase', 'MSSQL'],
+    imageUrlId: 'project2',
+    startDate: 'Jan 2023',
+    endDate: 'Jun 2023',
+  },
+  {
+    id: 'golf-network',
+    title: 'Golf Network Myanmar',
+    description:
+      'Social and utility platform for golfers in Myanmar featuring course information, event management, and community tools.',
+    technologies: ['.NET Core', 'React.js', 'Flutter', 'Dart', 'Firebase', 'MSSQL'],
+    imageUrlId: 'project1',
+    startDate: 'Feb 2022',
+    endDate: 'Jan 2023',
   },
 ];
 
@@ -218,93 +229,93 @@ export const PERSONAL_PROJECTS_DATA = [
   {
     id: 'personal-project-10',
     title: 'ChaYay (ချရေး)',
-    description: 'A lightweight and simple markdown editor built with flutter for cross-platform use.',
+    description: 'Lightweight markdown editor built with Flutter for cross-platform use.',
     technologies: ['Flutter', 'Fluent UI'],
-    githubUrl: 'https://github.com/sudochitswe-v2/chayay',
-    demoUrl: 'https://sudochitswe-v2.github.io/chayay/',
-    imageUrl: "https://raw.githubusercontent.com/sudochitswe-v2/chayay-release/master/screenshot.png",
+    githubUrl: 'https://github.com/sudo-chitswe/chayay',
+    demoUrl: 'https://sudo-chitswe.github.io/chayay/',
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/chayay-release/master/screenshot.png',
   },
   {
     id: 'personal-project-1',
     title: 'Kyi Poh',
-    description: 'Custom front door movie streaming app using exposed movie APIs to fetch and display movie information.',
+    description: 'Movie discovery front-end using public movie APIs to browse and display film details.',
     technologies: ['React.js', 'JavaScript', 'CSS', 'HTML', 'Movie APIs'],
-    githubUrl: 'https://github.com/sudochitswe-v2/kyipoh-web  ',
+    githubUrl: 'https://github.com/sudo-chitswe/kyipoh-web',
     demoUrl: 'https://kyipoh.vercel.app',
-    imageUrl: "https://raw.githubusercontent.com/sudochitswe-v2/kyipoh-web/refs/heads/master/screenshot.png", // This would be your actual image,
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/kyipoh-web/refs/heads/master/screenshot.png',
   },
   {
     id: 'personal-project-9',
     title: 'Myan Feeds',
-    description: 'Rss feed reader app that fetches and displays news articles from various sources, allowing users to stay updated with the latest news in Myanmar.',
-    technologies: ['Next.js', 'Rss'],
-    githubUrl: 'https://github.com/sudochitswe-v2/myanfeeds',
+    description: 'RSS feed reader fetching and displaying news articles from Myanmar sources.',
+    technologies: ['Next.js', 'RSS'],
+    githubUrl: 'https://github.com/sudo-chitswe/myanfeeds',
     demoUrl: 'https://myanfeeds.vercel.app/',
-    imageUrl: 'https://raw.githubusercontent.com/sudochitswe-v2/myanfeeds/refs/heads/master/screenshot.png', // This would be your actual image,
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/myanfeeds/refs/heads/master/screenshot.png',
   },
   {
     id: 'personal-project-2',
     title: 'TruthLine',
-    description: 'Websetite that provides verified news articles and fact-checking services to combat misinformation. (Hackathon Project)',
-    technologies: ['.NET MVC', 'Razor Pages', 'MariaDb', 'Bootstrap'],
-    githubUrl: 'https://github.com/sudochitswe-v2/TruthLine',
+    description: 'Website providing verified news articles and fact-checking tools to combat misinformation (Hackathon project).',
+    technologies: ['.NET MVC', 'Razor Pages', 'MariaDB', 'Bootstrap'],
+    githubUrl: 'https://github.com/sudo-chitswe/TruthLine',
     demoUrl: undefined,
-    imageUrl: "https://raw.githubusercontent.com/sudochitswe-v2/TruthLine/refs/heads/master/screenshot.png", // This would be your actual image
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/TruthLine/refs/heads/master/screenshot.png',
   },
   {
     id: 'personal-project-3',
     title: 'CSMF',
-    description: 'Web-based loan management system designed to streamline the operations of microfinance institutions.',
-    technologies: ['.NET MVC', 'Razor Pages', 'MariaDb', 'Bootstrap', 'Hangfire'],
-    githubUrl: 'https://github.com/sudochitswe-v2/CSMF',
+    description: 'Web-based loan management system streamlining operations for microfinance institutions.',
+    technologies: ['.NET MVC', 'Razor Pages', 'MariaDB', 'Bootstrap', 'Hangfire'],
+    githubUrl: 'https://github.com/sudo-chitswe/CSMF',
     demoUrl: undefined,
-    imageUrl: "https://raw.githubusercontent.com/sudochitswe-v2/CSMF/refs/heads/master/screenshot.png", // This would be your actual image
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/CSMF/refs/heads/master/screenshot.png',
   },
   {
     id: 'personal-project-4',
     title: 'Foodify',
-    description: 'online culinary platform that connects food enthusiasts and providing a space to explore, share, and discover diverse recipes and cooking tips.',
-    technologies: ['Laravel', 'Blade', 'PHP', 'MariaDb', 'Bootstrap'],
-    githubUrl: 'https://github.com/sudochitswe-v2/foodify-laravel',
+    description: 'Culinary platform for exploring, sharing, and discovering recipes and cooking tips.',
+    technologies: ['Laravel', 'Blade', 'PHP', 'MariaDB', 'Bootstrap'],
+    githubUrl: 'https://github.com/sudo-chitswe/foodify-laravel',
     demoUrl: undefined,
-    imageUrl: "https://raw.githubusercontent.com/sudochitswe-v2/foodify-laravel/refs/heads/master/screenshot.png", // This would be your actual image
+    imageUrl: 'https://raw.githubusercontent.com/sudo-chitswe/foodify-laravel/refs/heads/master/screenshot.png',
   },
   {
     id: 'personal-project-5',
     title: 'DotBlog Web API',
-    description: 'simple blog app api with .NET 8 best practices and JWT authentication.',
+    description: 'Blog REST API built with .NET 8 and JWT authentication.',
     technologies: ['.NET 8', 'C#', 'Entity Framework Core', 'MSSQL', 'JWT'],
-    githubUrl: 'https://github.com/sudochitswe-v2/DotBlog',
+    githubUrl: 'https://github.com/sudo-chitswe/DotBlog',
     demoUrl: undefined,
-    imageUrl: undefined, // This would be your actual image
+    imageUrl: undefined,
   },
   {
     id: 'personal-project-6',
     title: 'Kfitness Web API',
-    description: 'A RESTful API for a fitness application that manages user workouts and progress tracking.',
-    technologies: ['PHP', 'MariaDb', 'Composer'],
-    githubUrl: 'https://github.com/sudochitswe-v2/kfitness',
+    description: 'RESTful API for a fitness application managing user workouts and progress tracking.',
+    technologies: ['PHP', 'MariaDB', 'Composer'],
+    githubUrl: 'https://github.com/sudo-chitswe/kfitness',
     demoUrl: undefined,
-    imageUrl: undefined, // This would be your actual image
+    imageUrl: undefined,
   },
   {
     id: 'personal-project-7',
     title: 'Kfitness Mobile',
-    description: 'A fitness application written in native language that manages user workouts and progress tracking.',
+    description: 'Native Android fitness application managing user workouts and progress tracking.',
     technologies: ['Kotlin', 'Android Studio', 'Volley'],
-    githubUrl: 'https://github.com/sudochitswe-v2/KFitnessMobile',
+    githubUrl: 'https://github.com/sudo-chitswe/KFitnessMobile',
     demoUrl: undefined,
-    imageUrl: undefined, // This would be your actual image
+    imageUrl: undefined,
   },
   {
     id: 'personal-project-8',
     title: 'NCC Fitness Tracker',
-    description: 'A fitness tracker using .NET Framework WinForm Desktop App',
+    description: 'Desktop fitness tracker built with .NET Framework WinForms.',
     technologies: ['.NET Framework', 'C#', 'WinForm', 'MSSQL'],
-    githubUrl: 'https://github.com/sudochitswe-v2/NCCFitnessTracker',
+    githubUrl: 'https://github.com/sudo-chitswe/NCCFitnessTracker',
     demoUrl: undefined,
-    imageUrl: undefined, // This would be your actual image
-  }
+    imageUrl: undefined,
+  },
 ];
 
 export const EDUCATION_DATA = [
@@ -325,5 +336,5 @@ export const EDUCATION_DATA = [
     institution: 'NCC Education',
     degree: 'Level 4 Diploma in Computing',
     years: '2023 - 2024',
-  }
+  },
 ];

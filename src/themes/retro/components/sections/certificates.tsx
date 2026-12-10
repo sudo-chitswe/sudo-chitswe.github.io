@@ -1,32 +1,33 @@
 import { CERTIFICATES_DATA } from '@/lib/data';
+import { normalizeExternalUrl } from '@/lib/utils';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/themes/retro/ui/card';
 import { Badge } from '@/themes/retro/ui/badge';
 import { Award, CheckCircle2, Calendar, ExternalLink } from 'lucide-react';
 
 export default function Certificates() {
   return (
-    <section id="certificates" className="w-full bg-muted/50 py-12 md:py-24 lg:py-32">
+    <section id="certificates" className="w-full bg-muted/50 py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
+        <div className="flex flex-col items-center justify-center text-center">
           <div className="space-y-2 mb-8">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-neon-yellow retro-glow uppercase">
-                 CERTIFICATES   
+              CERTIFICATES
             </h2>
           </div>
         </div>
 
-        <div className="mx-auto mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:max-w-6xl">
+        <div className="mx-auto mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:max-w-6xl">
           {CERTIFICATES_DATA.map((cert) => (
             <Card
               key={cert.id}
-              className="group relative flex flex-col justify-between overflow-hidden retro-panel p-4 bg-[#c0c0c0] transition-none"
+              className="group relative flex flex-col justify-between overflow-hidden retro-panel p-4 !bg-[#c0c0c0] transition-none"
             >
               <CardHeader className="space-y-3 pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center border-4 border-black border-r-white border-b-white bg-[#000080] text-white">
                     <Award className="h-6 w-6" />
                   </div>
-                  <Badge variant="default" className="flex items-center gap-1 text-xs px-2 bg-black border-neon-yellow text-neon-yellow font-body">
+                  <Badge variant="default" className="flex items-center gap-1 text-xs px-2 bg-black border-neon-yellow text-neon-yellow font-body tabular-nums">
                     <Calendar className="h-3 w-3" />
                     {cert.year}
                   </Badge>
@@ -42,7 +43,7 @@ export default function Certificates() {
               </CardHeader>
 
               <CardContent className="space-y-4 pt-0">
-                <CardDescription className="text-sm font-body text-star-white font-bold">
+                <CardDescription className="text-sm font-body text-black font-bold">
                   {cert.description}
                 </CardDescription>
 
@@ -57,12 +58,7 @@ export default function Certificates() {
                 {cert.credentialUrl && cert.credentialUrl.trim() !== '' && (
                   <div className="pt-2">
                     <a
-                      href={
-                        cert.credentialUrl.trim().startsWith('http://') ||
-                          cert.credentialUrl.trim().startsWith('https://')
-                          ? cert.credentialUrl.trim()
-                          : `https://${cert.credentialUrl.trim()}`
-                      }
+                      href={normalizeExternalUrl(cert.credentialUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="retro-bevel-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-black uppercase"

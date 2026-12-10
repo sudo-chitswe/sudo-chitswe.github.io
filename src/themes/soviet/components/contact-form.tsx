@@ -15,21 +15,22 @@ import {
 import { Input } from '@/themes/soviet/ui/input';
 import { Textarea } from '@/themes/soviet/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { getProfileData } from '@/lib/data';
+import { openContactEmail } from '@/lib/utils';
 import { Send } from 'lucide-react';
-import { useState } from 'react';
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: 'Cadre name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Valid dispatch address is required.' }),
-  subject: z.string().min(5, { message: 'Subject directive must be at least 5 characters.' }),
-  message: z.string().min(10, { message: 'Dispatch text must be at least 10 characters.' }),
+  name: z.string().min(2, { message: 'Cadre name must be at least 2 characters' }),
+  email: z.string().email({ message: 'Valid dispatch address is required' }),
+  subject: z.string().min(5, { message: 'Subject directive must be at least 5 characters' }),
+  message: z.string().min(10, { message: 'Dispatch text must be at least 10 characters' }),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
 export default function SovietContactForm() {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const profile = getProfileData('soviet');
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -41,16 +42,22 @@ export default function SovietContactForm() {
     },
   });
 
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true);
-    // Simulate dispatch transmission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSubmitting(false);
-
-    toast({
-      title: '★ TELEGRAM TRANSMITTED ★',
-      description: `Dispatch received from Comrade ${data.name}. You will receive a response promptly via state channels.`,
+  const onSubmit = (data: FormValues) => {
+    const channel = openContactEmail({
+      toEmail: profile.contact.email,
+      recipientName: profile.name,
+      senderName: data.name,
+      senderEmail: data.email,
+      subject: data.subject,
+      message: data.message,
     });
+
+    if (channel === 'gmail') {
+      toast({
+        title: 'TELEGRAM READY',
+        description: `Opening Gmail compose for ${profile.name}.`,
+      });
+    }
     form.reset();
   };
 
@@ -63,10 +70,10 @@ export default function SovietContactForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="font-headline font-bold text-xs uppercase tracking-wider text-[#B81414] dark:text-[#FFC82C]">
-                ★ CADRE / SENDER IDENTIFIER
+                CADRE / SENDER NAME
               </FormLabel>
               <FormControl>
-                <Input placeholder="Enter your official name or title" {...field} />
+                <Input placeholder="Your name" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -79,10 +86,10 @@ export default function SovietContactForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="font-headline font-bold text-xs uppercase tracking-wider text-[#B81414] dark:text-[#FFC82C]">
-                ★ RETURN TELEGRAPHIC ADDRESS (EMAIL)
+                RETURN TELEGRAPHIC ADDRESS
               </FormLabel>
               <FormControl>
-                <Input type="email" placeholder="comrade@collective.org" {...field} />
+                <Input type="email" placeholder="you@example.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -95,10 +102,10 @@ export default function SovietContactForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="font-headline font-bold text-xs uppercase tracking-wider text-[#B81414] dark:text-[#FFC82C]">
-                ★ DISPATCH CLASSIFICATION (SUBJECT)
+                DISPATCH SUBJECT
               </FormLabel>
               <FormControl>
-                <Input placeholder="Subject of engagement or collaboration" {...field} />
+                <Input placeholder="Project inquiry" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -111,11 +118,11 @@ export default function SovietContactForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="font-headline font-bold text-xs uppercase tracking-wider text-[#B81414] dark:text-[#FFC82C]">
-                ★ DIRECTIVE CONTENT (MESSAGE)
+                DIRECTIVE CONTENT
               </FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="State your technical request, proposal, or collaboration directive..."
+                  placeholder="Write your message"
                   className="min-h-[120px]"
                   {...field}
                 />
@@ -125,9 +132,9 @@ export default function SovietContactForm() {
           )}
         />
 
-        <Button type="submit" disabled={isSubmitting} size="lg" className="w-full">
+        <Button type="submit" size="lg" className="w-full">
           <Send className="mr-2 h-4 w-4" />
-          {isSubmitting ? '★ ENCRYPTING & TRANSMITTING... ★' : '★ TRANSMIT DISPATCH TO CHIT SWE ★'}
+          TRANSMIT DISPATCH
         </Button>
       </form>
     </Form>

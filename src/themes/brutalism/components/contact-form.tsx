@@ -16,26 +16,28 @@ import {
 import { Input } from '@/themes/brutalism/ui/input';
 import { Textarea } from '@/themes/brutalism/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { PROFILE_DATA } from '@/lib/data';
+import { getProfileData } from '@/lib/data';
+import { openContactEmail } from '@/lib/utils';
 import { Send } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: 'Name must be at least 2 characters.',
+    message: 'Name must be at least 2 characters',
   }),
   email: z.string().email({
-    message: 'Please enter a valid email address.',
+    message: 'Please enter a valid email address',
   }),
   subject: z.string().min(5, {
-    message: 'Subject must be at least 5 characters.',
+    message: 'Subject must be at least 5 characters',
   }),
   message: z.string().min(10, {
-    message: 'Message must be at least 10 characters.',
+    message: 'Message must be at least 10 characters',
   }),
 });
 
 export default function ContactForm() {
   const { toast } = useToast();
+  const profile = getProfileData('brutalism');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,46 +50,26 @@ export default function ContactForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const { name, email, subject, message } = values;
-    const body = `Hi Chit Swe,
+    const channel = openContactEmail({
+      toEmail: profile.contact.email,
+      recipientName: profile.name,
+      senderName: values.name,
+      senderEmail: values.email,
+      subject: values.subject,
+      message: values.message,
+    });
 
-My name is ${name}.
-
-${message}
-
-You can reach me at: ${email}`;
-
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      PROFILE_DATA.contact.email
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    try {
-      window.open(gmailUrl, '_blank');
+    if (channel === 'gmail') {
       toast({
-        title: 'Opening Gmail...',
+        title: 'Opening Gmail',
         description: 'Redirecting to Gmail compose with your message.',
       });
-      form.reset();
-    } catch (error) {
-      console.error('Failed to open Gmail:', error);
-      const mailtoLink = `mailto:${PROFILE_DATA.contact.email}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoLink;
-      form.reset();
     }
+    form.reset();
   }
 
   return (
     <div className="mx-auto w-full max-w-screen-md">
-       <div className="mb-8 text-center brutal-border p-6 bg-card brutal-shadow-md">
-         <h2 className="font-mono text-3xl font-bold tracking-tighter uppercase sm:text-5xl text-foreground">
-           Get in Touch
-         </h2>
-         <p className="mt-4 font-mono font-medium text-foreground md:text-xl">
-           I&apos;m open to discussing new projects and opportunities.
-         </p>
-       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -96,9 +78,9 @@ You can reach me at: ${email}`;
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Name</FormLabel>
+                  <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Your name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -109,9 +91,9 @@ You can reach me at: ${email}`;
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Email</FormLabel>
+                  <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
+                    <Input placeholder="you@example.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -125,7 +107,7 @@ You can reach me at: ${email}`;
               <FormItem>
                 <FormLabel>Subject</FormLabel>
                 <FormControl>
-                  <Input placeholder="Project Proposal" {...field} />
+                  <Input placeholder="Project inquiry" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -139,7 +121,7 @@ You can reach me at: ${email}`;
                 <FormLabel>Message</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Tell me about your project..."
+                    placeholder="Write your message"
                     className="min-h-[150px]"
                     {...field}
                   />
@@ -148,7 +130,7 @@ You can reach me at: ${email}`;
               </FormItem>
             )}
           />
-          <div className="text-center">
+          <div>
             <Button type="submit" size="lg">
               Send Message <Send className="ml-2 h-5 w-5" />
             </Button>

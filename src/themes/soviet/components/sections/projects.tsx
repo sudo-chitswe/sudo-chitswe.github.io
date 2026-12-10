@@ -7,28 +7,20 @@ export default function SovietProjects() {
   return (
     <section id="projects" className="w-full py-12 sm:py-20 bg-card/30 border-b-4 border-[#B81414]">
       <div className="container mx-auto px-4 md:px-6">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center space-y-3 mb-12">
-          <div className="inline-block px-3 py-1 bg-[#B81414] text-[#FFC82C] text-xs font-headline font-bold uppercase tracking-widest border border-[#FFC82C]">
-            ★ FIVE-YEAR PRODUCTION DIRECTIVE ★
-          </div>
+        <div className="flex flex-col items-center text-center mb-12">
           <h2 className="font-headline text-3xl font-extrabold uppercase tracking-tight text-[#B81414] dark:text-[#FFC82C] sm:text-4xl md:text-5xl">
-            COMPLETED SYSTEMS & INITIATIVES
+            COMPLETED SYSTEMS &amp; INITIATIVES
           </h2>
-          <p className="max-w-[700px] text-muted-foreground font-medium">
-            Exhibition of delivered platforms, distributed databases, cloud microservices, and mobile applications.
-          </p>
         </div>
 
-        {/* Project Tabs */}
         <Tabs defaultValue="company" className="w-full">
           <div className="flex justify-center mb-8">
             <TabsList>
               <TabsTrigger value="company">
-                ★ STATE & ENTERPRISE PROJECTS ({COMPANY_PROJECTS_DATA.length})
+                STATE &amp; ENTERPRISE ({COMPANY_PROJECTS_DATA.length})
               </TabsTrigger>
               <TabsTrigger value="personal">
-                ★ INDEPENDENT INITIATIVES ({PERSONAL_PROJECTS_DATA.length})
+                INDEPENDENT ({PERSONAL_PROJECTS_DATA.length})
               </TabsTrigger>
             </TabsList>
           </div>

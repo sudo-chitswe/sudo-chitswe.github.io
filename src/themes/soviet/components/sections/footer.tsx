@@ -8,18 +8,13 @@ export default function SovietFooter() {
 
   return (
     <footer className="w-full bg-[#B81414] text-[#FFC82C] border-t-4 border-[#FFC82C] py-8">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto px-4 md:pl-6 md:pr-48">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-center sm:text-left">
             <span className="text-xl">★</span>
-            <div>
-              <p className="font-headline font-bold text-sm tracking-wider uppercase">
-                {profile.name} • STATE RECORD ARCHIVE
-              </p>
-              <p className="text-[11px] font-mono text-[#FFC82C]/80">
-                PRODUCED FOR THE BENEFIT OF THE DIGITAL COLLECTIVE • {currentYear}
-              </p>
-            </div>
+            <p className="font-headline font-bold text-sm tracking-wider uppercase">
+              &copy; {currentYear} {profile.name}
+            </p>
           </div>
 
           <div className="flex items-center gap-4">
@@ -28,7 +23,7 @@ export default function SovietFooter() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 border border-[#FFC82C] hover:bg-[#FFC82C] hover:text-[#7A0000] transition-colors"
-              title="GitHub"
+              aria-label="GitHub"
             >
               <SiGithub size={18} color="currentColor" />
             </a>
@@ -37,7 +32,7 @@ export default function SovietFooter() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 border border-[#FFC82C] hover:bg-[#FFC82C] hover:text-[#7A0000] transition-colors"
-              title="LinkedIn"
+              aria-label="LinkedIn"
             >
               <Linkedin size={18} />
             </a>
@@ -46,7 +41,7 @@ export default function SovietFooter() {
               target="_blank"
               rel="me"
               className="p-2 border border-[#FFC82C] hover:bg-[#FFC82C] hover:text-[#7A0000] transition-colors"
-              title="Mastodon"
+              aria-label="Mastodon"
             >
               <SiMastodon size={18} color="currentColor" />
             </a>

@@ -1,31 +1,22 @@
 import { Badge } from '@/themes/halloween/ui/badge';
 import { SKILLS_BY_LEVEL, SOFT_SKILLS } from '@/lib/data';
-import { Card, CardContent } from '@/themes/halloween/ui/card';
 
 export default function HalloweenSkills() {
   const categoryTitles = {
-    Expert: 'Advanced & Production Expertise',
+    Expert: 'Production Expertise',
     Intermediate: 'Core Frameworks & Tools',
-    Beginner: 'Emerging & Exploring',
+    Beginner: 'Exploring',
   };
 
   return (
     <section id="skills" className="stone-bg-noise w-full py-12 sm:py-20 border-b-2 border-[#443D36]">
       <div className="container mx-auto px-4 md:px-6">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center space-y-3 mb-12">
-          <div className="inline-block px-3 py-1 bg-[#26211C] text-orange-400 text-xs font-mono font-semibold uppercase tracking-wider rounded-full border border-orange-500/60 shadow-[0_0_12px_rgba(255,107,0,0.25)]">
-            🎃 Technical Arsenal
-          </div>
+        <div className="flex flex-col items-center text-center mb-12">
           <h2 className="font-creepster text-4xl font-extrabold uppercase tracking-wider text-orange-400 sm:text-5xl md:text-6xl stone-engraved-text drop-shadow-[0_2px_10px_rgba(255,107,0,0.3)]">
-            Skills & Technologies
+            Skills &amp; Technologies
           </h2>
-          <p className="max-w-[700px] text-stone-300 font-medium">
-            Core technologies, programming languages, and scalable architectures leveraged across production applications.
-          </p>
         </div>
 
-        {/* Skills Grid */}
         <div className="grid gap-6 md:grid-cols-3">
           {(Object.entries(SKILLS_BY_LEVEL) as [keyof typeof categoryTitles, string[]][]).map(
             ([level, skills]) => (
@@ -44,7 +35,7 @@ export default function HalloweenSkills() {
                       <Badge
                         key={skill}
                         variant={level === 'Expert' ? 'default' : level === 'Intermediate' ? 'secondary' : 'outline'}
-                        className="text-xs font-mono font-medium hover:scale-105 transition-transform"
+                        className="text-xs font-mono font-medium"
                       >
                         {skill}
                       </Badge>
@@ -56,11 +47,10 @@ export default function HalloweenSkills() {
           )}
         </div>
 
-        {/* Soft Skills Section */}
         <div className="mt-8">
           <div className="stone-slab-texture p-6 rounded-2xl border border-[#443D36] shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
-            <h4 className="text-sm font-mono font-semibold uppercase tracking-wider text-green-400 mb-3 flex items-center gap-2">
-              <span>🔮</span> Collaborative & Professional Skills:
+            <h4 className="text-sm font-mono font-semibold text-green-400 mb-3">
+              Soft Skills
             </h4>
             <div className="flex flex-wrap gap-2">
               {SOFT_SKILLS.map((skill) => (
@@ -68,7 +58,7 @@ export default function HalloweenSkills() {
                   key={skill}
                   className="stone-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-200 transition-colors"
                 >
-                  ✨ {skill}
+                  {skill}
                 </span>
               ))}
             </div>

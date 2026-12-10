@@ -4,17 +4,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/themes/halloween/ui/button';
 import { Ghost, X, Send, User, Loader2, ArrowUp } from 'lucide-react';
 import { sendMessageStream, ChatMessage } from '@/lib/ai-chat';
+import { getProfileData } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
 
 export default function HalloweenAIChatWidget() {
+  const profile = getProfileData('halloween');
   const [isOpen, setIsOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'model',
-      content: "Hello! 🎃 I'm Chit Swe's AI Assistant. Ask me anything about his technical stack, engineering achievements, or featured projects!"
-    }
+      content: `Ask anything about ${profile.name}'s technical stack, experience, or projects.`,
+    },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -22,11 +24,7 @@ export default function HalloweenAIChatWidget() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
+      setShowScrollTop(window.scrollY > 300);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -76,7 +74,7 @@ export default function HalloweenAIChatWidget() {
         ...prev.slice(0, -1),
         {
           role: 'model',
-          content: 'Connection interrupted! Please ask your question again.',
+          content: 'Connection interrupted. Please ask your question again.',
         },
       ]);
     } finally {
@@ -90,7 +88,6 @@ export default function HalloweenAIChatWidget() {
 
   return (
     <>
-      {/* Floating Action Buttons */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
         {showScrollTop && (
           <Button
@@ -98,7 +95,7 @@ export default function HalloweenAIChatWidget() {
             variant="secondary"
             onClick={scrollToTop}
             aria-label="Back to Top"
-            className="stone-btn rounded-full shadow-lg h-11 w-11 hover:scale-110 transition-transform"
+            className="stone-btn rounded-full shadow-lg h-11 w-11 transition-colors"
           >
             <ArrowUp className="h-5 w-5" />
           </Button>
@@ -107,30 +104,28 @@ export default function HalloweenAIChatWidget() {
         {!isOpen && (
           <Button
             onClick={() => setIsOpen(true)}
-            className="stone-btn-ember rounded-full h-13 px-4 py-3 flex items-center gap-2 hover:scale-105 transition-transform"
-            aria-label="Open AI Assistant"
+            className="stone-btn-ember rounded-full h-12 px-4 py-3 flex items-center gap-2 transition-colors"
+            aria-label="Open Assistant"
           >
-            <Ghost className="h-5 w-5 animate-pulse text-black" />
+            <Ghost className="h-5 w-5 text-black" />
             <span className="font-mono text-xs uppercase tracking-wider hidden sm:inline text-black font-bold">
-              Chat with AI
+              Assistant
             </span>
           </Button>
         )}
       </div>
 
-      {/* Chat Window Dialog */}
       {isOpen && (
-        <div className="stone-slab-texture fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[550px] z-50 flex flex-col border-2 border-[#443D36] shadow-[0_12px_40px_rgba(0,0,0,0.9)] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-          {/* Header */}
+        <div className="stone-slab-texture fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[520px] z-50 flex flex-col border-2 border-[#443D36] shadow-[0_12px_40px_rgba(0,0,0,0.9)] rounded-2xl overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 bg-[#1C1916] text-stone-200 border-b border-[#443D36]">
             <div className="flex items-center gap-2.5">
-              <Ghost className="h-5 w-5 text-orange-400 animate-pulse" />
+              <Ghost className="h-5 w-5 text-orange-400" />
               <div>
                 <h3 className="font-creepster text-xl tracking-wider text-orange-400">
-                  AI ASSISTANT
+                  ASSISTANT
                 </h3>
                 <p className="text-[10px] text-stone-400 font-mono">
-                  Online • Technical Questions
+                  Ask about {profile.name}
                 </p>
               </div>
             </div>
@@ -143,7 +138,6 @@ export default function HalloweenAIChatWidget() {
             </button>
           </div>
 
-          {/* Messages Body */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((message, index) => (
               <div
@@ -187,7 +181,6 @@ export default function HalloweenAIChatWidget() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Form */}
           <form
             onSubmit={handleSubmit}
             className="p-3 bg-[#1C1916] border-t border-[#443D36] flex items-center gap-2"
@@ -196,7 +189,7 @@ export default function HalloweenAIChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question..."
+              placeholder="Ask a question"
               disabled={isLoading}
               className="flex-1 bg-[#141210] border border-[#443D36] rounded-xl px-3 py-2 text-xs text-stone-200 placeholder:text-stone-500 focus:outline-none focus:border-orange-500"
             />
@@ -204,6 +197,7 @@ export default function HalloweenAIChatWidget() {
               type="submit"
               size="sm"
               disabled={isLoading || !input.trim()}
+              aria-label="Send message"
               className="stone-btn-ember h-8 px-3 rounded-lg"
             >
               <Send className="h-3.5 w-3.5" />

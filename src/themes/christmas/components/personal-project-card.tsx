@@ -21,7 +21,7 @@ export function ChristmasPersonalProjectCard({ project }: PersonalProjectCardPro
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-yellow-950/90 text-yellow-300 border border-yellow-400/40 shadow-md">
-            ⭐ Open Source
+            Open Source
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { PortfolioThemeProvider } from '@/context/portfolio-theme-context';
 import { PROFILE_DATA } from '@/lib/data';
+import { getPreHydrationThemeScript } from '@/lib/seasonal-theme';
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   keywords: [
     'Chit Swe',
     'sudochitswe',
-    'sudochitswe-v2',
+    'sudo-chitswe',
     'Full Stack Developer',
     'Software Engineer',
     '.NET Core Developer',
@@ -23,9 +24,9 @@ export const metadata: Metadata = {
     'Myanmar Software Engineer',
     'Chit Swe Portfolio'
   ],
-  authors: [{ name: 'Chit Swe', url: 'https://github.com/sudochitswe-v2' }],
+  authors: [{ name: 'Chit Swe', url: 'https://github.com/sudo-chitswe' }],
   creator: 'Chit Swe',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sudochitswe-v2.github.io/portfolio'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio'),
   alternates: {
     canonical: '/',
   },
@@ -90,8 +91,8 @@ export default function RootLayout({
     name: PROFILE_DATA.name,
     jobTitle: PROFILE_DATA.title,
     description: PROFILE_DATA.introduction,
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudochitswe-v2.github.io/portfolio',
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudochitswe-v2.github.io/portfolio'}/images/profile.png`,
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio',
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio'}/images/profile.png`,
     sameAs: [
       PROFILE_DATA.socialLinks.linkedin,
       PROFILE_DATA.socialLinks.github,
@@ -130,30 +131,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var search = window.location.search;
-                  var match = search.match(/[?&]theme=([^&]+)/);
-                  var valid = ['modern', 'brutalism', 'retro', 'soviet', 'halloween', 'christmas'];
-                  var theme = null;
-                  if (match && valid.indexOf(match[1]) !== -1) {
-                    theme = match[1];
-                  } else {
-                    var savedMode = localStorage.getItem('portfolio-theme-mode');
-                    var savedTheme = localStorage.getItem('portfolio-theme');
-                    if (savedMode === 'manual' && savedTheme && valid.indexOf(savedTheme) !== -1) {
-                      theme = savedTheme;
-                    } else {
-                      theme = valid[Math.floor(Math.random() * valid.length)];
-                    }
-                  }
-                  if (theme) {
-                    document.documentElement.setAttribute('data-portfolio-theme', theme);
-                  }
-                } catch (e) {}
-              })();
-            `,
+            __html: getPreHydrationThemeScript(),
           }}
         />
         <script

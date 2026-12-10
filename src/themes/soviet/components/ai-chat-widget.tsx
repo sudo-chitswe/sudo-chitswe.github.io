@@ -4,17 +4,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/themes/soviet/ui/button';
 import { Bot, X, Send, User, Loader2, ArrowUp } from 'lucide-react';
 import { sendMessageStream, ChatMessage } from '@/lib/ai-chat';
+import { getProfileData } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
 
 export default function SovietAIChatWidget() {
+  const profile = getProfileData('soviet');
   const [isOpen, setIsOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'model',
-      content: "Greetings, Citizen! I am the automated Commissariat Intelligence for Comrade Chit Swe. Inquire freely regarding his technical capabilities, state projects, or work history!"
-    }
+      content: `Ask anything about ${profile.name}'s technical skills, projects, or work history.`,
+    },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -22,11 +24,7 @@ export default function SovietAIChatWidget() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
+      setShowScrollTop(window.scrollY > 300);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -71,13 +69,12 @@ export default function SovietAIChatWidget() {
           return updated;
         });
       }
-    } catch (error) {
-      console.error(error);
+    } catch {
       setMessages((prev) => {
         const updated = [...prev];
         updated[updated.length - 1] = {
           role: 'model',
-          content: '★ ATTENTION: Communication line interrupted. Please retry your transmission or consult the dossier directly.',
+          content: 'Connection interrupted. Please try again.',
         };
         return updated;
       });
@@ -92,35 +89,31 @@ export default function SovietAIChatWidget() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
-      {/* Scroll to Top */}
       {showScrollTop && (
         <Button
           onClick={scrollToTop}
           size="icon"
           variant="secondary"
           className="pointer-events-auto h-10 w-10 border-2 border-[#B81414] shadow-[3px_3px_0px_0px_#7A0000]"
-          aria-label="Ascend to peak"
+          aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" />
         </Button>
       )}
 
-      {/* Floating Chat Trigger */}
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
           className="pointer-events-auto flex items-center gap-2 h-12 px-4 shadow-[4px_4px_0px_0px_#7A0000]"
           aria-label="Open State Intelligence"
         >
-          <span className="text-base">★</span>
-          <span>COMRADE AI DISPATCH</span>
+          <span>★</span>
+          <span>DISPATCH AI</span>
         </Button>
       )}
 
-      {/* Chat Window */}
       {isOpen && (
         <div className="pointer-events-auto flex flex-col w-[350px] sm:w-[400px] h-[500px] border-4 border-[#B81414] bg-background shadow-[8px_8px_0px_0px_#7A0000]">
-          {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-[#B81414] text-[#FFC82C] border-b-2 border-[#FFC82C]">
             <div className="flex items-center gap-2">
               <span className="text-lg">★</span>
@@ -128,7 +121,7 @@ export default function SovietAIChatWidget() {
                 <h3 className="font-headline text-xs font-bold uppercase tracking-wider">
                   STATE AI COMMISSARIAT
                 </h3>
-                <p className="text-[10px] font-mono opacity-80">ACTIVE DISPATCH NODE</p>
+                <p className="text-[10px] font-mono opacity-80">Ask about {profile.name}</p>
               </div>
             </div>
             <button
@@ -140,7 +133,6 @@ export default function SovietAIChatWidget() {
             </button>
           </div>
 
-          {/* Messages Feed */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3 font-mono text-xs">
             {messages.map((msg, idx) => (
               <div
@@ -178,22 +170,21 @@ export default function SovietAIChatWidget() {
             {isLoading && (
               <div className="flex items-center gap-2 text-xs font-mono text-[#B81414]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                <span>★ ENCRYPTING COMMUNIQUE...</span>
+                <span>Processing...</span>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Form */}
           <form onSubmit={handleSubmit} className="p-3 border-t-2 border-[#B81414] bg-card flex gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Submit technical inquiry..."
+              placeholder="Ask a question"
               className="flex-1 bg-background border-2 border-[#B81414] px-3 py-2 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-[#FFC82C]"
             />
-            <Button type="submit" size="sm" disabled={isLoading || !input.trim()}>
+            <Button type="submit" size="sm" disabled={isLoading || !input.trim()} aria-label="Send message">
               <Send className="h-3.5 w-3.5" />
             </Button>
           </form>

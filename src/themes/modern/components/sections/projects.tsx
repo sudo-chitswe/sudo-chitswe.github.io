@@ -7,17 +7,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function Projects() {
   return (
-    <section id="projects" className="w-full bg-card py-12 md:py-24 lg:py-32">
+    <section id="projects" className="w-full bg-card py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">
-              Projects
-            </h2>
-            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              A collection of professional applications and open-source hobby projects I&apos;ve built.
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="font-headline text-3xl font-semibold tracking-tight sm:text-4xl">
+            Projects
+          </h2>
         </div>
 
         <Tabs defaultValue="all" className="mt-8 flex flex-col items-center">
@@ -28,13 +23,8 @@ export default function Projects() {
           </TabsList>
 
           <TabsContent value="all" className="w-full">
-            <div className="mx-auto mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:max-w-5xl">
-              {[...COMPANY_PROJECTS_DATA]
-                .sort((a, b) => {
-                  const getVal = (d?: string) => (!d || d.toLowerCase() === 'present') ? Infinity : new Date(d).getTime();
-                  return getVal(b.endDate) - getVal(a.endDate);
-                })
-                .map((project) => (
+            <div className="mx-auto mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:max-w-5xl">
+              {COMPANY_PROJECTS_DATA.map((project) => (
                 <ProjectCard
                   key={project.id}
                   title={project.title}
@@ -60,13 +50,8 @@ export default function Projects() {
           </TabsContent>
 
           <TabsContent value="company" className="w-full">
-            <div className="mx-auto mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:max-w-5xl">
-              {[...COMPANY_PROJECTS_DATA]
-                .sort((a, b) => {
-                  const getVal = (d?: string) => (!d || d.toLowerCase() === 'present') ? Infinity : new Date(d).getTime();
-                  return getVal(b.endDate) - getVal(a.endDate);
-                })
-                .map((project) => (
+            <div className="mx-auto mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:max-w-5xl">
+              {COMPANY_PROJECTS_DATA.map((project) => (
                 <ProjectCard
                   key={project.id}
                   title={project.title}
@@ -81,7 +66,7 @@ export default function Projects() {
           </TabsContent>
 
           <TabsContent value="personal" className="w-full">
-            <div className="mx-auto mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:max-w-5xl">
+            <div className="mx-auto mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:max-w-5xl">
               {PERSONAL_PROJECTS_DATA.map((project) => (
                 <PersonalProjectCard
                   key={project.id}

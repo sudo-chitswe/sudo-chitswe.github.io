@@ -96,28 +96,28 @@ export const THEME_COMPONENTS: Record<ThemeId, React.ComponentType> = {
 function ThemeLoadingFallback({ theme }: { theme: ThemeId }) {
   if (theme === 'soviet') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#161413] text-[#FFC82C] font-headline text-xl font-bold uppercase tracking-widest border-8 border-[#B81414] m-4 animate-pulse">
-        ★ MOBILIZING COLLECTIVE ARSENAL... ★
+      <div className="flex min-h-screen items-center justify-center bg-[#161413] text-[#FFC82C] font-headline text-xl font-bold uppercase tracking-widest border-8 border-[#B81414] m-4">
+        Loading state archive...
       </div>
     );
   }
   if (theme === 'halloween') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0D0714] text-[#FF6B00] font-creepster text-2xl tracking-wider border-4 border-[#8A2BE2] m-4 animate-pulse">
-        🎃 SUMMONING THE SPOOKY REALM... 🎃
+      <div className="flex min-h-screen items-center justify-center bg-[#0D0714] text-[#FF6B00] font-creepster text-2xl tracking-wider border-4 border-[#8A2BE2] m-4">
+        Summoning portfolio...
       </div>
     );
   }
   if (theme === 'christmas') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0A1810] text-[#F8B229] font-christmas text-3xl font-bold tracking-wide border-4 border-[#D42426] m-4 animate-pulse">
-        🎄 DELIVERING NORTH POLE CHEER... 🎄
+      <div className="flex min-h-screen items-center justify-center bg-[#0A1810] text-[#F8B229] font-christmas text-3xl font-bold tracking-wide border-4 border-[#D42426] m-4">
+        Loading festive theme...
       </div>
     );
   }
   if (theme === 'retro') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#040411] text-[#00FFFF] font-mono text-xl animate-pulse">
+      <div className="flex min-h-screen items-center justify-center bg-[#040411] text-[#00FFFF] font-mono text-xl">
         [ SYSTEM BOOTING... ]
       </div>
     );
@@ -131,7 +131,7 @@ function ThemeLoadingFallback({ theme }: { theme: ThemeId }) {
   }
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
     </div>
   );
 }

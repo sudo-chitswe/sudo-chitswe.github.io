@@ -17,6 +17,7 @@ export interface ProfileData {
   roleBadge?: string;
   dossierNumber?: string;
   avatarUrl?: string;
+  resumeUrl: string;
   contact: {
     email: string;
   };
@@ -25,6 +26,11 @@ export interface ProfileData {
     github: string;
     mastodon: string;
   };
+}
+
+export interface NavItem {
+  href: string;
+  label: string;
 }
 
 export interface SkillsByLevel {

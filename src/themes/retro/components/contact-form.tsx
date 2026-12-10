@@ -16,26 +16,27 @@ import {
 import { Input } from '@/themes/retro/ui/input';
 import { Textarea } from '@/themes/retro/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { PROFILE_DATA } from '@/lib/data';
-import { Send } from 'lucide-react';
+import { getProfileData } from '@/lib/data';
+import { openContactEmail } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: 'Name must be at least 2 characters.',
+    message: 'Name must be at least 2 characters',
   }),
   email: z.string().email({
-    message: 'Please enter a valid email address.',
+    message: 'Please enter a valid email address',
   }),
   subject: z.string().min(5, {
-    message: 'Subject must be at least 5 characters.',
+    message: 'Subject must be at least 5 characters',
   }),
   message: z.string().min(10, {
-    message: 'Message must be at least 10 characters.',
+    message: 'Message must be at least 10 characters',
   }),
 });
 
 export default function ContactForm() {
   const { toast } = useToast();
+  const profile = getProfileData('retro');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,49 +49,34 @@ export default function ContactForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const { name, email, subject, message } = values;
-    const body = `Hi Chit Swe,
+    const channel = openContactEmail({
+      toEmail: profile.contact.email,
+      recipientName: profile.name,
+      senderName: values.name,
+      senderEmail: values.email,
+      subject: values.subject,
+      message: values.message,
+    });
 
-My name is ${name}.
-
-${message}
-
-You can reach me at: ${email}`;
-
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      PROFILE_DATA.contact.email
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    try {
-      window.open(gmailUrl, '_blank');
+    if (channel === 'gmail') {
       toast({
-        title: 'Opening Gmail...',
+        title: 'Opening Gmail',
         description: 'Redirecting to Gmail compose with your message.',
       });
-      form.reset();
-    } catch (error) {
-      console.error('Failed to open Gmail:', error);
-      const mailtoLink = `mailto:${PROFILE_DATA.contact.email}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoLink;
-      form.reset();
     }
+    form.reset();
   }
 
   return (
-    <div className="mx-auto w-full max-w-screen-md retro-panel bg-[#c0c0c0] p-6 text-black">
-       <div className="mb-8 border-b-2 border-[#808080] pb-2">
-         <h2 className="font-headline text-2xl font-bold tracking-tighter sm:text-4xl uppercase">
-           Compose Message
-         </h2>
-         <p className="mt-2 text-[#000080] font-bold">
-           &gt; SYSTEM IS READY FOR INPUT...
-         </p>
-       </div>
+    <div className="mx-auto w-full max-w-screen-md retro-panel !bg-[#c0c0c0] p-6 text-black">
+      <div className="mb-6 border-b-2 border-[#808080] pb-2">
+        <h3 className="font-headline text-2xl font-bold tracking-tight uppercase">
+          Compose Message
+        </h3>
+      </div>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="name"
@@ -98,7 +84,7 @@ You can reach me at: ${email}`;
                 <FormItem>
                   <FormLabel className="font-bold text-black uppercase">Name:</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Your name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -111,7 +97,7 @@ You can reach me at: ${email}`;
                 <FormItem>
                   <FormLabel className="font-bold text-black uppercase">Email:</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
+                    <Input placeholder="you@example.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -125,7 +111,7 @@ You can reach me at: ${email}`;
               <FormItem>
                 <FormLabel className="font-bold text-black uppercase">Subject:</FormLabel>
                 <FormControl>
-                  <Input placeholder="Project Proposal" {...field} />
+                  <Input placeholder="Project inquiry" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -139,8 +125,8 @@ You can reach me at: ${email}`;
                 <FormLabel className="font-bold text-black uppercase">Message:</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Tell me about your project..."
-                    className="min-h-[150px]"
+                    placeholder="Write your message"
+                    className="min-h-[140px]"
                     {...field}
                   />
                 </FormControl>

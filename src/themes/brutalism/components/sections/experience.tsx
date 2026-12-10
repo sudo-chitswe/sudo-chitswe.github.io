@@ -3,20 +3,15 @@ import { EXPERIENCE_DATA } from '@/lib/data';
 
 export default function Experience() {
   return (
-    <section id="experiences" className="w-full bg-muted/50 py-12 md:py-24 lg:py-32">
+    <section id="experiences" className="w-full bg-muted/50 py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-4">
-            <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-6xl text-foreground">
-              [02] Experiences
-            </h2>
-            <p className="max-w-[900px] text-foreground font-medium md:text-xl">
-              My professional journey and key accomplishments.
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-5xl text-foreground">
+            [02] Experience
+          </h2>
         </div>
         <div className="relative mx-auto mt-12 max-w-4xl border-l-4 border-foreground pl-8">
-          {EXPERIENCE_DATA.map((exp, index) => (
+          {EXPERIENCE_DATA.map((exp) => (
             <div
               key={exp.company}
               className="relative mb-12 flex w-full flex-col items-start"
@@ -30,7 +25,7 @@ export default function Experience() {
                     {exp.company}
                   </h3>
                   <p className="font-mono font-bold text-accent-pink uppercase">{exp.role}</p>
-                  <div className="mt-2 inline-block bg-foreground text-background font-mono text-sm px-2 py-1 mb-4">
+                  <div className="mt-2 inline-block bg-foreground text-background font-mono text-sm px-2 py-1 mb-4 tabular-nums">
                     {exp.years}
                   </div>
                   <p className="text-base text-foreground font-medium">{exp.description}</p>

@@ -1,24 +1,20 @@
 import { CERTIFICATES_DATA } from '@/lib/data';
+import { normalizeExternalUrl } from '@/lib/utils';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/themes/brutalism/ui/card';
 import { Badge } from '@/themes/brutalism/ui/badge';
 import { Award, CheckCircle2, Calendar, ExternalLink } from 'lucide-react';
 
 export default function Certificates() {
   return (
-    <section id="certificates" className="w-full bg-muted/50 py-12 md:py-24 lg:py-32">
+    <section id="certificates" className="w-full bg-muted/50 py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-4">
-            <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-6xl text-foreground">
-              [05] Certificates
-            </h2>
-            <p className="max-w-[900px] text-foreground font-medium md:text-xl">
-              Professional diplomas, technical certifications, and verified achievements.
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-center text-center">
+          <h2 className="font-mono text-4xl font-bold tracking-tighter uppercase sm:text-5xl text-foreground">
+            [05] Certificates
+          </h2>
         </div>
 
-        <div className="mx-auto mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:max-w-6xl">
+        <div className="mx-auto mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:max-w-6xl">
           {CERTIFICATES_DATA.map((cert) => (
             <Card
               key={cert.id}
@@ -29,7 +25,7 @@ export default function Certificates() {
                   <div className="flex h-12 w-12 items-center justify-center brutal-border bg-accent-green text-black transition-none group-hover:bg-foreground group-hover:text-background">
                     <Award className="h-6 w-6" />
                   </div>
-                  <Badge variant="outline" className="flex items-center gap-1 text-xs brutal-border px-2 py-1 bg-white text-black font-mono">
+                  <Badge variant="outline" className="flex items-center gap-1 text-xs brutal-border px-2 py-1 bg-white text-black font-mono tabular-nums">
                     <Calendar className="h-3 w-3" />
                     {cert.year}
                   </Badge>
@@ -60,12 +56,7 @@ export default function Certificates() {
                 {cert.credentialUrl && cert.credentialUrl.trim() !== '' && (
                   <div className="pt-2">
                     <a
-                      href={
-                        cert.credentialUrl.trim().startsWith('http://') ||
-                          cert.credentialUrl.trim().startsWith('https://')
-                          ? cert.credentialUrl.trim()
-                          : `https://${cert.credentialUrl.trim()}`
-                      }
+                      href={normalizeExternalUrl(cert.credentialUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 brutal-border bg-accent-green text-black px-4 py-2 text-xs font-bold font-mono uppercase brutal-shadow-sm brutal-hover transition-none"
