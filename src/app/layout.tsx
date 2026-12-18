@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  verification: {
+    google: 'Qkk0iWYBQWykG06JRWZhadX70jnsT3QLtJk8ypExjMw',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
