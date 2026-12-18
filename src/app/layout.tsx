@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Chit Swe', url: 'https://github.com/sudo-chitswe' }],
   creator: 'Chit Swe',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io'),
   alternates: {
     canonical: '/',
   },
@@ -53,18 +53,18 @@ export const metadata: Metadata = {
     siteName: 'Chit Swe Portfolio',
     images: [
       {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/images/profile.png',
+        width: 796,
+        height: 796,
         alt: 'Chit Swe | Full Stack Developer',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Chit Swe | Full Stack Developer',
     description: 'Portfolio of Chit Swe, a Full Stack Developer specialized in C#, .NET Core, Flutter, and React.js.',
-    images: ['/images/og-image.png'],
+    images: ['/images/profile.png'],
     creator: '@sudochitswe',
   },
   robots: {
@@ -91,8 +91,8 @@ export default function RootLayout({
     name: PROFILE_DATA.name,
     jobTitle: PROFILE_DATA.title,
     description: PROFILE_DATA.introduction,
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio',
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io/portfolio'}/images/profile.png`,
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io',
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://sudo-chitswe.github.io'}/images/profile.png`,
     sameAs: [
       PROFILE_DATA.socialLinks.linkedin,
       PROFILE_DATA.socialLinks.github,
